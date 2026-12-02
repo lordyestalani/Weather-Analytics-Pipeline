@@ -1,10 +1,6 @@
 # Philippine Weather Analytics Pipeline
 
-![Python][tech-python] ![Apache Airflow][tech-apache-airflow] ![PostgreSQL][tech-postgresql] ![Docker Compose][tech-docker-compose] ![Power BI][tech-power-bi]
-
-**Ingestion and loading** ![Open-Meteo][tech-open-meteo] ![Requests][tech-requests] ![Psycopg][tech-psycopg]
-
-**Deployment demo** ![AWS EC2][tech-aws-ec2] for a verified run of the Docker Compose stack.
+![Python][tech-python] ![Apache Airflow][tech-apache-airflow] ![PostgreSQL][tech-postgresql] ![Docker Compose][tech-docker-compose] ![Power BI][tech-power-bi] ![Open-Meteo][tech-open-meteo] ![Requests][tech-requests] ![Psycopg][tech-psycopg] ![AWS EC2][tech-aws-ec2]
 
 A small data engineering project that collects hourly weather forecasts for **Manila,
 Cebu, and Davao**, validates them with Python, stores forecast history in PostgreSQL,
@@ -41,6 +37,12 @@ Airflow runs one extract → transform → load chain per city.
 
 Weather timestamps use Asia/Manila time. Fetch timestamps use UTC.
 The data represents **model forecasts, not weather-station observations**.
+
+## How the stack is used
+
+- **Ingestion.** Python uses Requests to fetch hourly forecasts from Open-Meteo and validate each city-day.
+- **Orchestration and storage.** Apache Airflow schedules the pipeline. Psycopg writes forecast snapshots to PostgreSQL, and Power BI imports the analytics views.
+- **Deployment.** Docker Compose runs the services locally and was used for a verified AWS EC2 deployment demo.
 
 ## What I learned
 
