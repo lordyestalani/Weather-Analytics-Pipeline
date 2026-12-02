@@ -1,5 +1,7 @@
 # Philippine Weather Analytics Pipeline
 
+![Python][tech-python] ![Apache Airflow][tech-apache-airflow] ![PostgreSQL][tech-postgresql] ![Docker Compose][tech-docker-compose] ![Power BI][tech-power-bi]
+
 A small data engineering project that collects hourly weather forecasts for **Manila,
 Cebu, and Davao**, validates them with Python, stores forecast history in PostgreSQL,
 and presents daily comparisons in Power BI. Apache Airflow runs the ETL every day
@@ -482,3 +484,9 @@ before using the service beyond this learning project.
 
 Infrastructure: [Apache Airflow Docker guide](https://airflow.apache.org/docs/apache-airflow/3.3.2/howto/docker-compose/index.html)
 and [official PostgreSQL image](https://hub.docker.com/_/postgres).
+
+[tech-apache-airflow]: https://img.shields.io/badge/Apache%20Airflow-E6E6E6?style=flat-square&logo=apacheairflow&logoColor=black
+[tech-docker-compose]: https://img.shields.io/badge/Docker%20Compose-2496ED?style=flat-square&logo=docker&logoColor=white
+[tech-postgresql]: https://img.shields.io/badge/PostgreSQL-4169E1?style=flat-square&logo=postgresql&logoColor=white
+[tech-power-bi]: https://img.shields.io/badge/Power%20BI-F2C811?style=flat-square
+[tech-python]: https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white
