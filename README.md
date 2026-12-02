@@ -12,8 +12,8 @@ date-based recovery, orchestration, and visualization.
 
 ![Power BI weather overview for Manila, Cebu, and Davao](docs/images/weather-overview.png)
 
-*Redesigned Overview with saved forecast data for 2 November 2026.
-The [downloadable PBIX](power_bi/weather_analytics.pbix) uses the previous layout.*
+Forecast for 2 November 2026 using saved Open-Meteo data.
+[Download the Power BI report](power_bi/weather_analytics.pbix).
 
 ## How it works
 
@@ -381,11 +381,11 @@ the primary key. Reapply `sql/analytics.sql` if updating existing views.
 
 ## Power BI report
 
-Open [weather_analytics.pbix](power_bi/weather_analytics.pbix) in Power BI Desktop.
-The standalone file includes saved data, visuals, queries, and DAX measures.
-No supporting project files are needed. Only the PBIX is tracked in `power_bi/`.
+Open the standalone [weather_analytics.pbix](power_bi/weather_analytics.pbix)
+in Power BI Desktop to explore the saved forecast data.
+
 <details>
-<summary>Redesigned Hourly Patterns and Snapshot History</summary>
+<summary>View Hourly Patterns and Snapshot History</summary>
 
 ![Hourly temperature, rainfall, and humidity charts](docs/images/weather-hourly-patterns.png)
 
@@ -393,20 +393,20 @@ No supporting project files are needed. Only the PBIX is tracked in `power_bi/`.
 
 </details>
 
-Use the bottom tabs to navigate:
+Use the tabs at the bottom of the report to switch pages.
 
-- **Overview:** latest selected complete weather day, city comparisons, mean and
-  peak temperatures, daily rain per city, and relative humidity.
-- **Hourly patterns:** temperature, rainfall, and humidity through the latest
-  selected weather day.
-- **Snapshot history:** stored rows, distinct weather hours, city snapshot
-  batches, and additional versions retained by the pipeline.
+- **Overview** compares each city's daily low, high and mean temperature,
+  forecast rain, humidity, and hours available for the latest complete day in the
+  selection.
+- **Hourly Patterns** shows temperature, rainfall and humidity for each city by
+  hour in Philippine time for the latest selected weather day.
+- **Snapshot History** shows fetch times in UTC, unique forecast hours, and
+  additional versions retained for the same city, hour and forecast type.
 
-City, date, and source selectors apply within each page. The weather pages default
-to `forecast`; clearing the source selector also defaults their measures to
-`forecast`. Daily rain is averaged per city, not summed across different places.
-Each page uses its own database table or view to avoid multiplying metrics by
-joining raw snapshot history to analytical summaries.
+The **City**, **Weather date**, and **Forecast type** filters apply to the
+current page. Overview and Hourly Patterns use `forecast` by default and
+return to it when the forecast type filter is cleared. Snapshot History
+includes all forecast types by default.
 
 The model uses **Import** mode. Opening it displays cached data; to update it:
 
@@ -416,8 +416,7 @@ The model uses **Import** mode. Opening it displays cached data; to update it:
    database `weather`. Change the data source settings if your host or port differs.
 4. Save the PBIX to retain the refreshed data.
 
-Report refresh reads PostgreSQL independently of Airflow. The screenshots show
-saved report views in Power BI Desktop.
+Report refresh reads PostgreSQL independently of Airflow.
 
 ## Tests
 
